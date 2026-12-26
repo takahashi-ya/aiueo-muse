@@ -1,0 +1,16 @@
+{
+  "name": "あいうえおひょう",
+  "short_name": "あいうえお",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fdfaf3",
+  "theme_color": "#fdfaf3",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

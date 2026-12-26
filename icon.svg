@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#fdfaf3"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#e3c3b8" stroke-width="18"/>
+  <text x="256" y="380" text-anchor="middle" font-family="'Hiragino Maru Gothic ProN','Yu Gothic','Noto Sans JP',sans-serif" font-size="360" font-weight="700" fill="#d63c26">あ</text>
+</svg>
