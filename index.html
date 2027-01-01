@@ -51,10 +51,7 @@
     display:flex;align-items:center;justify-content:center;gap:.25em;
     cursor:pointer;padding:0 12px;
   }
-  .display .kana{
-    font-size:clamp(52px,13vh,112px);font-weight:600;line-height:1;color:var(--accent);
-    white-space:nowrap;
-  }
+  .display .kana{font-size:clamp(32px,8vh,72px);font-weight:600;line-height:1.1;color:var(--accent);white-space:normal;word-break:break-all;text-align:center}
   .display .hint{white-space:nowrap;font-size:clamp(15px,3.4vh,26px);color:var(--muted);letter-spacing:.1em}
   .display .speaker{width:clamp(22px,4.5vh,36px);height:auto;flex:none;color:var(--muted)}
   .display.speaking{border-color:var(--accent)}
@@ -68,8 +65,8 @@
   .modes{display:flex;gap:6px}
   .mode{
     appearance:none;border:2px solid var(--rule);background:#fff;border-radius:999px;
-    min-width:52px;min-height:44px;padding:4px 12px;cursor:pointer;
-    font-size:20px;font-weight:600;line-height:1.1;
+    min-width:72px;min-height:60px;padding:8px 16px;cursor:pointer;
+    font-size:26px;font-weight:600;line-height:1.1;
   }
   .mode[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 
@@ -78,19 +75,20 @@
     flex:1;min-height:0;container-type:size;display:grid;gap:6px;
   }
   .grid[hidden]{display:none}
-  .grid.seion{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));direction:rtl}
+  .grid.seion{grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));direction:rtl}
   .grid.daku{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));direction:rtl}
-  .grid.youon{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}
+  .grid.youon{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));direction:rtl}
   .cell{
     direction:ltr;appearance:none;margin:0;padding:0;min-height:0;min-width:0;overflow:hidden;
     border:2px solid var(--rule);border-radius:14px;background:var(--cell);
     font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;
     display:grid;place-items:center;
-    font-size:min(7cqw,15cqh);
+    font-size:min(5.2cqw,15cqh);
     transition:background-color .18s ease,color .18s ease,border-color .18s ease;
   }
   .daku .cell{font-size:min(15cqw,16cqh)}
-  .youon .cell{font-size:min(6.8cqw,13cqh)}
+  .youon .cell{font-size:min(8.5cqw,11cqh)}
+  .cell.daku{color:#0b6e7a;background:#e8f6f8;border-color:#8fc9d4}
   .cell:active,.cell.hit{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
   .cell.blank{border-color:transparent;background:transparent;cursor:default}
   .credit{font-size:11px;line-height:1.4;text-align:center;color:var(--muted)}
@@ -108,28 +106,7 @@
   /* ---- 横向き（スマホ・タブレット共通）----
      上の段を左の柱に移し、表が画面の高さいっぱい・残りの幅いっぱいに
      広がるようにする。縦向きの見た目は上の指定のまま変えない。 */
-  @media (orientation:landscape){
-    .app{
-      display:grid;gap:10px;
-      grid-template-columns:clamp(168px,24vw,300px) minmax(0,1fr);
-      grid-template-rows:minmax(0,1fr) auto;
-      grid-template-areas:"top board" "credit board";
-    }
-    .top{grid-area:top;flex-direction:column;min-height:0;min-width:0}
-    .display{
-      flex:1;width:100%;height:auto;min-height:0;
-      flex-direction:column;gap:.1em;padding:8px 6px;overflow:hidden;
-    }
-    .display .kana{font-size:clamp(56px,22vh,140px)}
-    .display .kana.two{font-size:clamp(44px,16vh,104px)}
-    .display .hint{font-size:clamp(15px,4.5vh,24px);letter-spacing:.05em;text-align:center}
-    .display .speaker{width:clamp(22px,6vh,36px)}
-    .controls{align-items:center}
-    .modes{flex-wrap:wrap;justify-content:center}
-    .mode{min-width:48px;padding:4px 10px}
-    .grid{grid-area:board;min-width:0}
-    .credit{grid-area:credit}
-  }
+  @media (orientation:landscape){ .display{height:clamp(70px,16vh,130px)} .display .kana{font-size:clamp(36px,9vh,80px)} }
 </style>
 </head>
 <body>
@@ -147,15 +124,18 @@
     <div class="controls">
       <div class="modes" role="group" aria-label="ひょうの きりかえ">
         <button class="mode" type="button" data-mode="seion" aria-pressed="true">あ</button>
-        <button class="mode" type="button" data-mode="daku" aria-pressed="false">が</button>
         <button class="mode" type="button" data-mode="youon" aria-pressed="false">きゃ</button>
+        <button class="mode" type="button" data-mode="kata" aria-pressed="false">ア</button>
+        <button class="mode" type="button" data-mode="katayouon" aria-pressed="false">キャ</button>
       </div>
+      <div class="modes"><button class="mode action" type="button" id="playBtn">▶ さいせい</button><button class="mode action" type="button" id="clearBtn">クリア</button></div>
     </div>
   </div>
 
   <div class="grid seion" id="grid-seion" aria-label="あいうえお ひょう"></div>
-  <div class="grid daku" id="grid-daku" aria-label="てんてんの ひょう" hidden></div>
   <div class="grid youon" id="grid-youon" aria-label="きゃきゅきょの ひょう" hidden></div>
+  <div class="grid seion" id="grid-kata" aria-label="カタカナ ひょう" hidden></div>
+  <div class="grid youon" id="grid-katayouon" aria-label="キャキュキョの ひょう" hidden></div>
 
   <div class="credit">声の録音：<a href="https://huggingface.co/datasets/arsalan-anwari/kana-sounds" target="_blank" rel="noopener">FUN Japanese Learning</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）</div>
 </div>
@@ -188,12 +168,12 @@
   ];
   // 拗音。1行に2つの行（きゃきゅきょ しゃしゅしょ …）
   var YOUON = [
-    "きゃ","きゅ","きょ","しゃ","しゅ","しょ",
-    "ちゃ","ちゅ","ちょ","にゃ","にゅ","にょ",
-    "ひゃ","ひゅ","ひょ","みゃ","みゅ","みょ",
-    "りゃ","りゅ","りょ","ぎゃ","ぎゅ","ぎょ",
-    "じゃ","じゅ","じょ","ぢゃ","ぢゅ","ぢょ",
-    "びゃ","びゅ","びょ","ぴゃ","ぴゅ","ぴょ"
+    "きゃ","しゃ","ちゃ","にゃ","ひゃ","みゃ",
+    "きゅ","しゅ","ちゅ","にゅ","ひゅ","みゅ",
+    "きょ","しょ","ちょ","にょ","ひょ","みょ",
+    "ぎゃ","じゃ","ぢゃ","びゃ","ぴゃ","りゃ",
+    "ぎゅ","じゅ","ぢゅ","びゅ","ぴゅ","りゅ",
+    "ぎょ","じょ","ぢょ","びょ","ぴょ","りょ"
   ];
 
   // 文字 → 音声データ名（下の VOICE_DATA のキー）
@@ -329,7 +309,7 @@
   };
 
 
-  var lastKana = "";
+  var lastKana = ""; var input=[]; var playing=false;
   var display = document.getElementById("display");
   var bigKana = document.getElementById("bigKana");
   var hint = document.getElementById("hint");
@@ -442,9 +422,10 @@
 
   function press(kana, cell){
     lastKana = kana;
+    input.push(kana);
     hint.hidden = true;
     bigKana.hidden = false;
-    bigKana.textContent = kana;
+    bigKana.textContent = input.join("");
     bigKana.classList.toggle("two", kana.length > 1);
     bigKana.classList.remove("pop");
     void bigKana.offsetWidth;
@@ -468,28 +449,84 @@
       }
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cell";
+      btn.className = "cell" + ("がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ".includes(kana) ? " daku" : "");
       btn.textContent = kana;
       btn.setAttribute("aria-label", kana);
       btn.addEventListener("click", function(){ press(kana, btn); });
       grid.appendChild(btn);
     });
   }
-  buildGrid("grid-seion", SEION);
-  buildGrid("grid-daku", DAKU);
+  var COMBINED=[];
+  for(var r=0;r<5;r++){ COMBINED=COMBINED.concat(SEION.slice(r*10,r*10+10), DAKU.slice(r*5,r*5+5)); }
+  buildGrid("grid-seion", COMBINED);
   buildGrid("grid-youon", YOUON);
+  (function(){
+    var grid=document.getElementById("grid-kata");
+    COMBINED.forEach(function(kana){
+      if(!kana){ var b=document.createElement("div"); b.className="cell blank"; grid.appendChild(b); return; }
+      var kata=kana.replace(/[ぁ-ん]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
+      var btn=document.createElement("button"); btn.type="button";
+      btn.className="cell"+("がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ".includes(kana)?" daku":"");
+      btn.textContent=kata;
+      btn.addEventListener("click",function(){
+        lastKana=kana; input.push(kata); hint.hidden=true; bigKana.hidden=false; bigKana.textContent=input.join("");
+        btn.classList.add("hit"); setTimeout(function(){btn.classList.remove("hit");},450);
+        speak(kana);
+      });
+      grid.appendChild(btn);
+    });
+  })();
+
+  (function(){
+    var grid=document.getElementById("grid-katayouon");
+    YOUON.forEach(function(kana){
+      var kata=kana.replace(/[ぁ-ん]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
+      var btn=document.createElement("button"); btn.type="button"; btn.className="cell"; btn.textContent=kata;
+      btn.addEventListener("click",function(){
+        lastKana=kana; input.push(kata); hint.hidden=true; bigKana.hidden=false; bigKana.textContent=input.join("");
+        btn.classList.add("hit"); setTimeout(function(){btn.classList.remove("hit");},450);
+        speak(kana);
+      });
+      grid.appendChild(btn);
+    });
+  })();
 
   // 大きな表示を押すと、もう一度読み上げる
-  display.addEventListener("click", function(){
-    if(lastKana) press(lastKana, null);
+  function playAll(){
+    if(!input.length) return;
+    hint.hidden=true; bigKana.hidden=false; bigKana.textContent=input.join("");
+    var text=input.join("");
+    // 自然な読み上げ（オンライン音声）。失敗したら今までの録音を一文字ずつ再生
+    player.pause();
+    player.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ja&q="+encodeURIComponent(text);
+    var p=player.play();
+    if(p && p.catch) p.catch(function(){ playKanaSeq(); });
+    player.onerror=function(){ playKanaSeq(); };
+  }
+  function playKanaSeq(){
+    player.onerror=null;
+    var i=0;
+    function next(){
+      if(i>=input.length) return;
+      var k=input[i++].replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});
+      var onEnd=function(){ player.removeEventListener("ended",onEnd); setTimeout(next,120); };
+      player.addEventListener("ended",onEnd);
+      speak(k);
+    }
+    next();
+  }
+  display.addEventListener("click", playAll);
+  document.getElementById("playBtn").addEventListener("click", playAll);
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    input=[]; lastKana=""; bigKana.textContent=""; bigKana.hidden=true; hint.hidden=false; player.pause();
   });
 
   // 表の切り替え（隅の小さなボタン）
-  var modeBtns = document.querySelectorAll(".mode");
+  var modeBtns = document.querySelectorAll(".mode[data-mode]");
   modeBtns.forEach(function(btn){
     btn.addEventListener("click", function(){
       modeBtns.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      ["seion","daku","youon"].forEach(function(m){
+      ["seion","youon","kata","katayouon"].forEach(function(m){
         document.getElementById("grid-" + m).hidden = (m !== btn.dataset.mode);
       });
     });
